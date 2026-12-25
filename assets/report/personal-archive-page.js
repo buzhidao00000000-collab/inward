@@ -14,9 +14,11 @@
   page.innerHTML = '<div class="iw-personal-archive-art"><img src="assets/report/personal-archive-page.svg" alt="Personal Archive"><button type="button" class="iw-personal-archive-back" aria-label="Back"></button></div>';
   phone.append(page);
   let origin = null;
+  let entrance = 0;
   const back = page.querySelector('button');
   function open(trigger) {
     origin = trigger;
+    page.querySelector('img').src = 'assets/report/personal-archive-page.svg?animation=' + (++entrance);
     page.hidden = false;
     page.scrollTop = 0;
     Array.from(phone.children).forEach(child => {
