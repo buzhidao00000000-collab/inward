@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('iw-booting');</script>
+<style>html.iw-booting #inward-preview{visibility:hidden!important}html.iw-booting,html.iw-booting body{background:#fff}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
 <title>INWARD · Dialogue</title>
 <meta name="color-scheme" content="only light">
@@ -1749,8 +1751,23 @@ window.addEventListener('pagehide',stopMeditation);
 
 </script>
 
-<script src="assets/navigation/nav-icons.js"></script>
+<script src="assets/navigation/nav-icons.js?v=archive-motion-2"></script>
 <link rel="stylesheet" href="assets/report/personal-archive-page.css?v=1">
 <script src="assets/report/personal-archive-page.js?v=motion-1"></script>
+<script>
+(() => {
+  const root=document.getElementById('inward-preview');
+  root?.setAttribute('aria-busy','true');
+  const visibleImages=Array.from(root?.querySelectorAll('img')||[]).filter(image=>image.getClientRects().length&&!image.closest('[hidden]'));
+  const assets=visibleImages.map(image=>image.decode?image.decode().catch(()=>{}):Promise.resolve());
+  if(document.fonts)assets.push(document.fonts.ready);
+  Promise.race([Promise.allSettled(assets),new Promise(resolve=>setTimeout(resolve,1800))]).then(()=>{
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.documentElement.classList.remove('iw-booting');
+      root?.removeAttribute('aria-busy');
+    }));
+  });
+})();
+</script>
 </body>
 </html>
