@@ -131,7 +131,9 @@ html,body,button,input,textarea,select,dialog,#inward-preview,#inward-preview *,
 #inward-preview .iw-media-card-caption{font-family:var(--iw-font)!important;font-weight:400;letter-spacing:-.15px}
 </style>
 <link rel="stylesheet" href="assets/glass-system.css?v=option-glass-25">
-<link rel="stylesheet" href="assets/dialogue/reply-feedback.css?v=feedback-toast-wrap-1">
+<link rel="stylesheet" href="assets/dialogue/reply-feedback.css?v=assistant-avatar-1">
+<link rel="preload" href="assets/dialogue/assistant-smile.svg" as="image">
+<link rel="preload" href="assets/dialogue/look-around.svg?v=center1ms" as="image">
 <link rel="preload" href="assets/dialogue/GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <script src="assets/dialogue/confetti.browser.min.js"></script>
 </head>
@@ -971,6 +973,7 @@ function redraw(){
   activePrompt.options.forEach(option=>{const button=document.createElement('button');button.type='button';button.className='iw-response-option';button.textContent=option;button.setAttribute('aria-pressed',String(activePrompt.selected.has(option)));button.addEventListener('click',()=>{if(activePrompt.allowMultiple){activePrompt.selected.has(option)?activePrompt.selected.delete(option):activePrompt.selected.add(option)}else{activePrompt.selected.clear();activePrompt.selected.add(option)}panel.querySelectorAll('.iw-response-option').forEach(item=>item.setAttribute('aria-pressed',String(activePrompt.selected.has(item.textContent))));confirm.disabled=activePrompt.selected.size===0});panel.append(button)});
   const confirm=document.createElement('button');confirm.type='button';confirm.className='iw-response-confirm';confirm.textContent='Confirm';confirm.disabled=activePrompt.selected.size===0;confirm.addEventListener('click',()=>{const selected=Array.from(activePrompt.selected);if(!selected.length)return;activePrompt=null;submitDialogue(selected.join('、'))});panel.append(confirm);messages.append(panel);
  }
+ messages.querySelectorAll('.iw-bubble[data-role="assistant"]').forEach(bubble=>{const avatar=document.createElement('img');avatar.className='iw-assistant-avatar';avatar.alt='';avatar.setAttribute('aria-hidden','true');avatar.width=35;avatar.height=35;avatar.src=bubble.classList.contains('iw-dialogue-pending')?'assets/dialogue/look-around.svg?v=center1ms':'assets/dialogue/assistant-smile.svg';bubble.prepend(avatar)});
  requestAnimationFrame(()=>{const scroller=messages.closest('main');if(scroller&&!root.classList.contains('iw-secondary-tab'))scroller.scrollTo({top:scroller.scrollHeight,behavior:dialoguePending?'instant':'smooth'})});
 }
 function restore(state){const p=state?.privateContent;if([2,3].includes(p?.version)&&Array.isArray(p.conversations)&&Array.isArray(p.messages)){conversations=p.conversations.filter(c=>typeof c.id==='string'&&Array.isArray(c.messages)).map(c=>({id:c.id,messages:c.messages.map(normalizeMessage).filter(Boolean)}));sent=p.messages.map(normalizeMessage).filter(Boolean);currentId=typeof p.currentId==='string'?p.currentId:makeId()}else if(Array.isArray(state?.modelContent?.messages)){sent=state.modelContent.messages.map(normalizeMessage).filter(Boolean);conversations=[];currentId=makeId();sync()}redraw()}
