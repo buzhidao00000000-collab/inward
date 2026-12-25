@@ -1,10 +1,10 @@
 <svg width="402" height="874" viewBox="0 0 402 874" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>
-.archive-island{animation:archive-float 2s ease-in-out infinite;filter:drop-shadow(0 8px 7px #563a7a45)}
+.archive-island{animation:archive-float 3s ease-in-out infinite;filter:drop-shadow(0 8px 7px #563a7a45)}
 .archive-footprint{opacity:0;animation:archive-step 6s linear infinite}
 .archive-step-1{animation-delay:0s}.archive-step-2{animation-delay:1s}.archive-step-3{animation-delay:3s}.archive-step-4{animation-delay:4s}
 @keyframes archive-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes archive-step{0%{opacity:0}.333333%,50%{opacity:1}50.333333%,100%{opacity:0}}
+@keyframes archive-step{0%{opacity:0}25%,50%{opacity:1}75%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.archive-island{animation:none}.archive-footprint{animation:none;opacity:1}}
 </style>
 <g clip-path="url(#clip0_837_7707)">
