@@ -25,7 +25,7 @@
 }
 #inward-preview .iw-background-motion{transform:scale(1);transform-origin:50% 50%;filter:saturate(2) contrast(1.16)}
 #inward-preview .iw-options{position:relative;width:282px;height:160px;display:block;padding:0;background:none}
-#inward-preview .iw-welcome .iw-options>button::before{content:"";position:absolute;inset:0;transform:translateX(-20px);z-index:0;border:0;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.35) 46%,rgba(235,225,247,.35) 100%);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:inset 0 1px 2px #fff,inset 0 -2px 4px #b8a2d03b,0 5px 14px #6c4d8f20;pointer-events:none}
+#inward-preview .iw-welcome .iw-options>button::before{content:"";position:absolute;inset:0;transform:translateX(-20px);z-index:0;border:0;border-radius:inherit;background:linear-gradient(145deg,rgba(255,255,255,.25) 0%,rgba(255,255,255,.25) 46%,rgba(235,225,247,.25) 100%);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);box-shadow:inset 0 1px 2px #fff,inset 0 -2px 4px #b8a2d03b,0 5px 14px #6c4d8f20;pointer-events:none}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#inward-preview .iw-welcome .iw-options>button::before{background:linear-gradient(145deg,#fffffff0,#f4ecfae6)}}
 #inward-preview .iw-options button{position:absolute;left:14.4004px;top:13.4004px;width:253px;height:31px;min-height:31px;display:flex;align-items:center;padding:0 20px;color:#726b7e;font-size:15px;font-weight:400;background:transparent;overflow:visible;border-radius:15.5px}
 #inward-preview .iw-options button:nth-child(2){left:14.4004px;top:64.4004px;width:202px;background:transparent}
