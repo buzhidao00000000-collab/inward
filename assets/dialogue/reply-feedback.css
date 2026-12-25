@@ -1,6 +1,6 @@
 #inward-preview .iw-reply-feedback{align-self:flex-start;width:100%;max-width:90%;margin-top:-8px;flex:none}
 #inward-preview .iw-messages .iw-bubble[data-role="assistant"]{position:relative;margin-left:44px;max-width:calc(100% - 44px);min-height:40px;overflow:visible}
-#inward-preview .iw-messages .iw-assistant-avatar{position:absolute;left:-44px;top:0;display:block;width:35px;height:35px;max-width:none;object-fit:contain;pointer-events:none}
+#inward-preview .iw-messages .iw-assistant-avatar{position:absolute;left:-44px;top:5px;display:block;width:35px;height:35px;max-width:none;object-fit:contain;pointer-events:none}
 #inward-preview .iw-messages .iw-reply-feedback{margin-left:44px;width:calc(100% - 44px);max-width:calc(100% - 44px)}
 #inward-preview .iw-reply-toolbar{display:flex;align-items:center;gap:4px}
 #inward-preview .iw-reply-toolbar button{display:grid;place-items:center;width:28px;height:30px;min-height:30px;padding:4px;border:0;border-radius:8px;background:transparent;color:#363636}
