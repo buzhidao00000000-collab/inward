@@ -131,7 +131,7 @@ html,body,button,input,textarea,select,dialog,#inward-preview,#inward-preview *,
 #inward-preview .iw-media-card-caption{font-family:var(--iw-font)!important;font-weight:400;letter-spacing:-.15px}
 </style>
 <link rel="stylesheet" href="assets/glass-system.css?v=option-glass-25">
-<link rel="stylesheet" href="assets/dialogue/reply-feedback.css?v=thinking-shimmer-visible-2">
+<link rel="stylesheet" href="assets/dialogue/reply-feedback.css?v=thinking-plain-fade-3">
 <link rel="preload" href="assets/dialogue/assistant-smile.svg" as="image">
 <link rel="preload" href="assets/dialogue/look-around.svg?v=center1ms" as="image">
 <link rel="preload" href="assets/dialogue/GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -921,7 +921,15 @@ document.addEventListener('pointerdown',e=>{if(!popover.hidden&&!popover.contain
 function replyFeedbackKey(index){return 'inward-feedback:'+currentId+':'+index}
 let thankYouTimer,regeneratingReply=null;
 let thinkingStarted=0,thinkingInterval=null;
-function updateThinkingTime(){const seconds=String(Math.max(0,Math.floor((performance.now()-thinkingStarted)/1000)));messages.querySelectorAll('.iw-thinking-time').forEach(label=>{const number=label.querySelector('.iw-thinking-number');if(!number||number.dataset.value===seconds)return;number.dataset.value=seconds;if(!number.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){number.textContent=seconds;return}number.animate([{opacity:1},{opacity:0}],{duration:250,easing:'ease-in',fill:'forwards'}).finished.then(()=>{if(!number.isConnected)return;number.textContent=seconds;number.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out',fill:'forwards'})}).catch(()=>{})})}
+async function fadeThinkingNumber(number,seconds){
+ let out,incoming;
+ try{
+  out=number.animate([{opacity:1},{opacity:0}],{duration:250,easing:'ease-in',fill:'forwards'});await out.finished;
+  if(!number.isConnected)return;number.textContent=seconds;number.style.opacity='1';
+  incoming=number.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out'});out.cancel();await incoming.finished;
+ }catch{}finally{out?.cancel();incoming?.cancel();number.style.opacity='1'}
+}
+function updateThinkingTime(){const seconds=String(Math.max(0,Math.floor((performance.now()-thinkingStarted)/1000)));messages.querySelectorAll('.iw-thinking-time').forEach(label=>{const number=label.querySelector('.iw-thinking-number');if(!number||number.dataset.value===seconds)return;number.dataset.value=seconds;if(!number.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){number.textContent=seconds;return}fadeThinkingNumber(number,seconds)})}
 let feedbackToastTimer;
 function showFeedbackToast(text='You’ve already submitted feedback.'){clearTimeout(feedbackToastTimer);phone.querySelector('.iw-feedback-toast')?.remove();const toast=document.createElement('div');toast.className='iw-feedback-toast';toast.setAttribute('role','status');toast.textContent=text;phone.append(toast);feedbackToastTimer=setTimeout(()=>toast.remove(),2000)}
 let regenerationTimes=[];
