@@ -1,5 +1,5 @@
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A little face gently looking left, ahead, right, and ahead">
-<style>@media(prefers-reduced-motion:reduce){.moving-face{display:none}.still-face{display:inline}}.still-face{display:none}</style>
+<style>.still-face{display:none}@media(prefers-reduced-motion:reduce){.moving-face{display:none}.still-face{display:inline}}</style>
 <circle cx="17.8" cy="17.3" r="17.2949" fill="#E1C5FF" fill-opacity=".3"/>
 <circle cx="17.8" cy="17.3" r="13.7519" fill="url(#face)" fill-opacity=".71"/>
 <g class="moving-face" fill="white">
