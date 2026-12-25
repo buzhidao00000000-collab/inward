@@ -18,7 +18,7 @@
   const back = page.querySelector('button');
   function open(trigger) {
     origin = trigger;
-    page.querySelector('img').src = 'assets/report/personal-archive-page.svg?v=islands3-fade1500&entrance=' + (++entrance);
+    page.querySelector('img').src = 'assets/report/personal-archive-page.svg?v=islands2500-fade1000&entrance=' + (++entrance);
     page.hidden = false;
     page.scrollTop = 0;
     Array.from(phone.children).forEach(child => {
