@@ -131,7 +131,7 @@ html,body,button,input,textarea,select,dialog,#inward-preview,#inward-preview *,
 #inward-preview .iw-media-card-caption{font-family:var(--iw-font)!important;font-weight:400;letter-spacing:-.15px}
 </style>
 <link rel="stylesheet" href="assets/glass-system.css?v=option-glass-25">
-<link rel="stylesheet" href="assets/dialogue/reply-feedback.css?v=assistant-avatar-down5">
+<link rel="stylesheet" href="assets/dialogue/reply-feedback.css?v=thinking-seconds-zh-1">
 <link rel="preload" href="assets/dialogue/assistant-smile.svg" as="image">
 <link rel="preload" href="assets/dialogue/look-around.svg?v=center1ms" as="image">
 <link rel="preload" href="assets/dialogue/GreatVibes-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -920,6 +920,8 @@ root.querySelectorAll('[data-action]').forEach(b=>{b.setAttribute('aria-expanded
 document.addEventListener('pointerdown',e=>{if(!popover.hidden&&!popover.contains(e.target)&&!active?.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});window.addEventListener('resize',position);
 function replyFeedbackKey(index){return 'inward-feedback:'+currentId+':'+index}
 let thankYouTimer,regeneratingReply=null;
+let thinkingStarted=0,thinkingInterval=null;
+function updateThinkingTime(){const seconds=Math.max(0,Math.floor((performance.now()-thinkingStarted)/1000));messages.querySelectorAll('.iw-thinking-time').forEach(label=>{label.textContent='已思考 '+seconds+' 秒'})}
 let feedbackToastTimer;
 function showFeedbackToast(text='You’ve already submitted feedback.'){clearTimeout(feedbackToastTimer);phone.querySelector('.iw-feedback-toast')?.remove();const toast=document.createElement('div');toast.className='iw-feedback-toast';toast.setAttribute('role','status');toast.textContent=text;phone.append(toast);feedbackToastTimer=setTimeout(()=>toast.remove(),2000)}
 let regenerationTimes=[];
@@ -964,6 +966,8 @@ function createReplyActions(index){
  };return wrap;
 }
 function redraw(){
+ if(dialoguePending&&thinkingInterval===null){thinkingStarted=performance.now();thinkingInterval=setInterval(updateThinkingTime,250)}
+ if(!dialoguePending&&thinkingInterval!==null){clearInterval(thinkingInterval);thinkingInterval=null}
  messages.replaceChildren();welcome.hidden=sent.length>0||dialoguePending||root.classList.contains('iw-secondary-tab');
  sent.forEach((message,index)=>{const b=document.createElement('div');b.className='iw-bubble';b.dataset.role=message.role;const photo=messagePhotos.get(currentId+':'+index);if(photo){const image=document.createElement('img');image.src=photo.url;image.alt=photo.name;image.className='iw-message-photo';enablePhotoPreview(image,()=>photo);b.append(image)}b.append(document.createTextNode(message.text));messages.append(b)});
  Array.from(messages.children).forEach((bubble,index)=>{if(regeneratingReply?.session===currentId&&regeneratingReply.index===index){bubble.replaceChildren();bubble.classList.add('iw-dialogue-pending');bubble.setAttribute('role','status');bubble.setAttribute('aria-label','Inward is responding');bubble.innerHTML='<span></span><span></span><span></span>'}else if(sent[index]?.role==='assistant')bubble.after(createReplyActions(index))});
@@ -973,6 +977,7 @@ function redraw(){
   activePrompt.options.forEach(option=>{const button=document.createElement('button');button.type='button';button.className='iw-response-option';button.textContent=option;button.setAttribute('aria-pressed',String(activePrompt.selected.has(option)));button.addEventListener('click',()=>{if(activePrompt.allowMultiple){activePrompt.selected.has(option)?activePrompt.selected.delete(option):activePrompt.selected.add(option)}else{activePrompt.selected.clear();activePrompt.selected.add(option)}panel.querySelectorAll('.iw-response-option').forEach(item=>item.setAttribute('aria-pressed',String(activePrompt.selected.has(item.textContent))));confirm.disabled=activePrompt.selected.size===0});panel.append(button)});
   const confirm=document.createElement('button');confirm.type='button';confirm.className='iw-response-confirm';confirm.textContent='Confirm';confirm.disabled=activePrompt.selected.size===0;confirm.addEventListener('click',()=>{const selected=Array.from(activePrompt.selected);if(!selected.length)return;activePrompt=null;submitDialogue(selected.join('、'))});panel.append(confirm);messages.append(panel);
  }
+ messages.querySelectorAll('.iw-dialogue-pending').forEach(bubble=>{const label=document.createElement('span');label.className='iw-thinking-time';bubble.replaceChildren(label);bubble.setAttribute('aria-label','正在等待回复')});updateThinkingTime();
  messages.querySelectorAll('.iw-bubble[data-role="assistant"]').forEach(bubble=>{const avatar=document.createElement('img');avatar.className='iw-assistant-avatar';avatar.alt='';avatar.setAttribute('aria-hidden','true');avatar.width=35;avatar.height=35;avatar.src=bubble.classList.contains('iw-dialogue-pending')?'assets/dialogue/look-around.svg?v=center1ms':'assets/dialogue/assistant-smile.svg';bubble.prepend(avatar)});
  requestAnimationFrame(()=>{const scroller=messages.closest('main');if(scroller&&!root.classList.contains('iw-secondary-tab'))scroller.scrollTo({top:scroller.scrollHeight,behavior:dialoguePending?'instant':'smooth'})});
 }
