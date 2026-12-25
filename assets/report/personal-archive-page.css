@@ -1,0 +1,9 @@
+#inward-preview .iw-report-archive-entry{position:relative;width:391px;max-width:100%;margin:-14px 0 8px;flex:none}
+#inward-preview .iw-report-archive-entry .iw-report-archive{display:block;width:100%;margin:0}
+#inward-preview .iw-report-archive-go{position:absolute;right:6%;top:24%;width:19%;height:48%;padding:0;border:0;border-radius:99px;background:transparent;cursor:pointer}
+#inward-preview .iw-personal-archive-page{position:absolute;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:inherit;scrollbar-width:none}
+#inward-preview .iw-personal-archive-art{position:relative;width:100%;min-height:100%}
+#inward-preview .iw-personal-archive-art>img{display:block;width:100%;height:auto}
+#inward-preview .iw-personal-archive-back{position:absolute;left:4%;top:4.8%;width:11%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+#inward-preview .iw-me-card-shell[data-card="archive"]{cursor:pointer}
+#inward-preview .iw-personal-archive-back:focus-visible,#inward-preview .iw-report-archive-go:focus-visible{outline:2px solid #805fe3;outline-offset:2px}
