@@ -924,9 +924,9 @@ let thinkingStarted=0,thinkingInterval=null;
 async function fadeThinkingNumber(number,seconds){
  let out,incoming;
  try{
-  out=number.animate([{opacity:1},{opacity:0}],{duration:250,easing:'ease-in',fill:'forwards'});await out.finished;
+  out=number.animate([{opacity:1},{opacity:0}],{duration:100,easing:'ease-in',fill:'forwards'});await out.finished;
   if(!number.isConnected)return;number.textContent=seconds;number.style.opacity='1';
-  incoming=number.animate([{opacity:0},{opacity:1}],{duration:350,easing:'ease-out'});out.cancel();await incoming.finished;
+  incoming=number.animate([{opacity:0},{opacity:1}],{duration:150,easing:'ease-out'});out.cancel();await incoming.finished;
  }catch{}finally{out?.cancel();incoming?.cancel();number.style.opacity='1'}
 }
 function updateThinkingTime(){const seconds=String(Math.max(0,Math.floor((performance.now()-thinkingStarted)/1000)));messages.querySelectorAll('.iw-thinking-time').forEach(label=>{const number=label.querySelector('.iw-thinking-number');if(!number||number.dataset.value===seconds)return;number.dataset.value=seconds;if(!number.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){number.textContent=seconds;return}fadeThinkingNumber(number,seconds)})}
