@@ -1,0 +1,37 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A little face looking left, ahead, and right">
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0;0;1" keyTimes="0;0.3529411765;0.5;0.8529411765;1" calcMode="discrete" dur="3.4s" repeatCount="indefinite"/>
+<circle cx="17.2949" cy="17.2949" r="17.2949" fill="#E1C5FF" fill-opacity="0.3"/>
+<circle cx="17.5956" cy="17.2353" r="13.7519" fill="url(#left)" fill-opacity="0.71"/>
+<circle cx="9.54047" cy="17.5405" r="0.540466" fill="white"/>
+<circle cx="12.5405" cy="17.5405" r="0.540466" fill="white"/>
+<ellipse cx="16" cy="24.5" rx="2" ry="2.5" fill="white"/>
+<circle cx="8.5013" cy="11.5013" r="1.5013" fill="white"/>
+<circle cx="17.5013" cy="12.5013" r="1.5013" fill="white"/>
+</g>
+<g transform="translate(0 -41)" opacity="0">
+<animate attributeName="opacity" values="0;1;0;1;0" keyTimes="0;0.3529411765;0.5;0.8529411765;1" calcMode="discrete" dur="3.4s" repeatCount="indefinite"/>
+<circle cx="17.2949" cy="58.2949" r="17.2949" fill="#E1C5FF" fill-opacity="0.3"/>
+<circle cx="17.5956" cy="58.2353" r="13.7519" fill="url(#middle)" fill-opacity="0.71"/>
+<circle cx="16.5405" cy="58.5405" r="0.540466" fill="white"/>
+<circle cx="19.5405" cy="58.5405" r="0.540466" fill="white"/>
+<ellipse cx="18" cy="65.5" rx="1" ry="1.5" fill="white"/>
+<circle cx="12.5" cy="53.5" r="0.5" fill="white"/>
+<circle cx="22.5" cy="53.5" r="0.5" fill="white"/>
+</g>
+<g transform="translate(0 -82)" opacity="0">
+<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.3529411765;0.5;0.8529411765;1" calcMode="discrete" dur="3.4s" repeatCount="indefinite"/>
+<circle cx="18.2949" cy="99.2949" r="17.2949" fill="#E1C5FF" fill-opacity="0.3"/>
+<circle cx="17.9942" cy="99.2353" r="13.7519" fill="url(#right)" fill-opacity="0.71"/>
+<circle cx="26.0494" cy="99.5405" r="0.540466" fill="white"/>
+<circle cx="23.0494" cy="99.5405" r="0.540466" fill="white"/>
+<ellipse cx="22" cy="106.5" rx="2" ry="2.5" fill="white"/>
+<circle cx="27.0885" cy="93.5013" r="1.5013" fill="white"/>
+<circle cx="18.0885" cy="94.5013" r="1.5013" fill="white"/>
+</g>
+<defs>
+<linearGradient id="left" x1="17.6557" y1="10.1491" x2="17.5956" y2="30.9871" gradientUnits="userSpaceOnUse"><stop offset="0.166535" stop-color="#805FE3"/><stop offset="1" stop-color="#564098"/></linearGradient>
+<linearGradient id="middle" x1="17.6557" y1="51.1491" x2="17.5956" y2="71.9871" gradientUnits="userSpaceOnUse"><stop offset="0.166535" stop-color="#805FE3"/><stop offset="1" stop-color="#564098"/></linearGradient>
+<linearGradient id="right" x1="17.9342" y1="92.1491" x2="17.9942" y2="112.987" gradientUnits="userSpaceOnUse"><stop offset="0.166535" stop-color="#805FE3"/><stop offset="1" stop-color="#564098"/></linearGradient>
+</defs>
+</svg>
