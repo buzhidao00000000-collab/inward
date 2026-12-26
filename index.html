@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+<link rel="stylesheet" href="assets/responsive-layout.css?v=1">
 <title>INWARD · Dialogue</title>
 <meta name="color-scheme" content="only light">
 <style>
@@ -867,17 +868,21 @@ root.querySelector('.iw-send').addEventListener('pointerdown',event=>event.preve
 attachmentRow.querySelector('button').addEventListener('click',()=>clearPhoto());
 const plusURI='data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYwLjQ2OC4wIC0gSVNDIC0tPgo8c3ZnCiAgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtcGx1cyIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSIjNjI1YjcwIgogIHN0cm9rZS13aWR0aD0iMiIKICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKPgogIDxwYXRoIGQ9Ik01IDEyaDE0IiAvPgogIDxwYXRoIGQ9Ik0xMiA1djE0IiAvPgo8L3N2Zz4K';
 const deviceStage=document.createElement('div');deviceStage.className='iw-device-stage';phone.before(deviceStage);deviceStage.append(phone);function fitDevice(){
- const scale=Math.min(1,deviceStage.clientWidth/432);
  const viewport=window.visualViewport;
- const editing=document.activeElement===input&&window.matchMedia('(pointer: coarse)').matches;
- // Keep the decorative device frame fixed; only its contents avoid the keyboard.
- const height=904;
- const visibleBottom=(viewport?viewport.offsetTop+viewport.height:window.innerHeight);
- const overlap=editing?Math.max(0,(phone.getBoundingClientRect().bottom-visibleBottom+12)/scale):0;
- phone.style.setProperty('--iw-keyboard-inset',Math.min(height-220,overlap)+'px');
+ const mobile=window.matchMedia('(max-width: 600px)').matches;
+ const availableWidth=document.documentElement.clientWidth;
+ const availableHeight=viewport?.height||window.innerHeight;
+ const scale=mobile?availableWidth/402:Math.min(1,Math.max(1,availableWidth-48)/402,Math.max(1,availableHeight-48)/874);
+ const height=mobile?availableHeight/scale:874;
+ phone.style.setProperty('--iw-keyboard-inset','0px');
+ root.style.setProperty('--iw-visible-height',availableHeight+'px');
+ root.style.setProperty('--iw-layout-scale',String(scale));
  phone.style.height=height+'px';
  phone.style.transform='scale('+scale+')';
+ deviceStage.style.width=(402*scale)+'px';
  deviceStage.style.height=(height*scale)+'px';
+ const meLayout=root.querySelector('.iw-me-layout');
+ if(root.dataset.mainTab==='me'&&meLayout){const available=root.querySelector('main').clientHeight-12;meLayout.style.setProperty('--iw-me-fit',String(Math.min(1,available/Math.max(1,meLayout.scrollHeight))))}
 }
 // Focus stays synchronous with the user's tap so mobile browsers can open the keyboard.
 root.querySelector('.iw-input').addEventListener('click',e=>{
@@ -888,6 +893,7 @@ input.addEventListener('blur',()=>{root.classList.remove('iw-editing');fitDevice
 window.visualViewport?.addEventListener('resize',fitDevice);
 window.visualViewport?.addEventListener('scroll',fitDevice);
 window.addEventListener('resize',fitDevice);
+document.addEventListener('inward:tabchange',fitDevice);
 new ResizeObserver(fitDevice).observe(deviceStage);fitDevice();root.dataset.inputMethod='pointer';document.addEventListener('pointerdown',()=>{root.dataset.inputMethod='pointer'},true);document.addEventListener('keydown',e=>{if(e.key==='Tab')root.dataset.inputMethod='keyboard'},true);phone.append(popover);
 const dialogueBottom=root.querySelector('.iw-bottom');
 new ResizeObserver(()=>{phone.style.setProperty('--iw-composer-space',`${dialogueBottom.offsetHeight+24}px`)}).observe(dialogueBottom);
