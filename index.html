@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
-<link rel="stylesheet" href="assets/responsive-layout.css?v=1">
+<link rel="stylesheet" href="assets/responsive-layout.css?v=dynamic-island-safe-2">
 <title>INWARD · Dialogue</title>
 <meta name="color-scheme" content="only light">
 <style>
@@ -867,6 +867,7 @@ attachmentRow.querySelector('button').addEventListener('pointerdown',event=>even
 root.querySelector('.iw-send').addEventListener('pointerdown',event=>event.preventDefault());
 attachmentRow.querySelector('button').addEventListener('click',()=>clearPhoto());
 const plusURI='data:image/svg+xml;base64,PCEtLSBAbGljZW5zZSBsdWNpZGUtc3RhdGljIHYwLjQ2OC4wIC0gSVNDIC0tPgo8c3ZnCiAgY2xhc3M9Imx1Y2lkZSBsdWNpZGUtcGx1cyIKICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgd2lkdGg9IjI0IgogIGhlaWdodD0iMjQiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIGZpbGw9Im5vbmUiCiAgc3Ryb2tlPSIjNjI1YjcwIgogIHN0cm9rZS13aWR0aD0iMiIKICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIKPgogIDxwYXRoIGQ9Ik01IDEyaDE0IiAvPgogIDxwYXRoIGQ9Ik0xMiA1djE0IiAvPgo8L3N2Zz4K';
+const safeProbe=document.createElement('div');safeProbe.className='iw-safe-probe';safeProbe.setAttribute('aria-hidden','true');root.append(safeProbe);
 const deviceStage=document.createElement('div');deviceStage.className='iw-device-stage';phone.before(deviceStage);deviceStage.append(phone);function fitDevice(){
  const viewport=window.visualViewport;
  const mobile=window.matchMedia('(max-width: 600px)').matches;
@@ -875,6 +876,8 @@ const deviceStage=document.createElement('div');deviceStage.className='iw-device
  const scale=mobile?availableWidth/402:Math.min(1,Math.max(1,availableWidth-48)/402,Math.max(1,availableHeight-48)/874);
  const height=mobile?availableHeight/scale:874;
  phone.style.setProperty('--iw-keyboard-inset','0px');
+ const nativeInset=safeProbe.getBoundingClientRect().height;
+ phone.style.setProperty('--iw-top-clearance',(mobile?Math.max(59,nativeInset+8)/scale:59)+'px');
  root.style.setProperty('--iw-visible-height',availableHeight+'px');
  root.style.setProperty('--iw-layout-scale',String(scale));
  phone.style.height=height+'px';
